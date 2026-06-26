@@ -1,0 +1,765 @@
+/* Таблица стилей сайта-портфолио. Автор: Odissey Larshin. Тёмная тема */
+
+/* Переменные CSS (палитра цветов) */
+:root {
+    --bg-dark: #0d1117;
+    --bg-card: #161b22;
+    --bg-light: #1c2430;
+    --accent: #4f9dff;
+    --accent-hover: #3b82e6;
+    --text-main: #e6edf3;
+    --text-muted: #8b949e;
+    --border: #2a3038;
+    --radius: 10px;
+    --transition: 0.3s ease;
+}
+
+/* ---------- Global reset ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Manrope", "Segoe UI", system-ui, Tahoma, Arial, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* ---------- Headings & shared typography ---------- */
+h1, h2, h3 {
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+/* Clear, visible keyboard focus outline (accessibility) */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+/* Text selection color on the dark theme */
+::selection {
+    background-color: rgba(79, 157, 255, 0.3);
+    color: var(--text-main);
+}
+
+/* Offset anchor scrolling so section tops are not hidden by the navbar */
+section[id] {
+    scroll-margin-top: 70px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* A centered wrapper used by every section */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* ---------- Reusable buttons ---------- */
+.btn {
+    display: inline-block;
+    padding: 13px 28px;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 0.98rem;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform var(--transition), background-color var(--transition),
+                box-shadow var(--transition), border-color var(--transition);
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    color: #06121f;
+    box-shadow: 0 6px 20px rgba(79, 157, 255, 0.25);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.btn-outline:hover {
+    background-color: var(--accent);
+    color: #06121f;
+    transform: translateY(-3px);
+}
+
+/* =====================================================
+   NAVIGATION BAR
+   ===================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(13, 17, 23, 0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    z-index: 1000;
+    transition: var(--transition);
+}
+
+/* Class added by JavaScript when the page is scrolled */
+.navbar.scrolled {
+    background-color: rgba(13, 17, 23, 0.98);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 64px;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-menu {
+    display: flex;
+    gap: 28px;
+}
+
+.nav-link {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.95rem;
+    position: relative;
+    transition: color var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--text-main);
+}
+
+/* Animated underline under the active link */
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent);
+    transition: var(--transition);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* Hamburger button (hidden on desktop) */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.nav-toggle span {
+    width: 26px;
+    height: 3px;
+    background-color: var(--text-main);
+    border-radius: 2px;
+    transition: var(--transition);
+}
+
+/* =====================================================
+   HERO / HOME SECTION
+   ===================================================== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    /* Soft radial glow behind the text */
+    background: radial-gradient(circle at 70% 30%, rgba(79, 157, 255, 0.12), transparent 55%);
+}
+
+.hero-greeting {
+    color: var(--accent);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-bottom: 14px;
+}
+
+.hero-name {
+    font-size: clamp(2.6rem, 6vw, 4.5rem);
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+    margin-bottom: 12px;
+}
+
+.hero-role {
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-weight: 600;
+    color: #c2ccd6;
+    margin-bottom: 24px;
+    min-height: 2.4rem;
+}
+
+/* The blinking cursor next to the typed text */
+.cursor {
+    color: var(--accent);
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0; }
+}
+
+.hero-text {
+    max-width: 56ch;
+    color: #aab4c0;
+    font-size: 1.05rem;
+    margin-bottom: 34px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* Arrow that bounces at the bottom of the hero */
+.scroll-down {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.6rem;
+    color: var(--accent);
+    animation: bounce 1.8s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translate(-50%, 0); }
+    50%      { transform: translate(-50%, 10px); }
+}
+
+/* =====================================================
+   GENERIC SECTION STYLES
+   ===================================================== */
+.section {
+    padding: 90px 0;
+}
+
+.section-dark {
+    background-color: var(--bg-light);
+}
+
+.section-title {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    letter-spacing: -0.025em;
+    text-align: center;
+    margin-bottom: 12px;
+    position: relative;
+}
+
+/* Short underline below each section title */
+.section-title::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--accent);
+    margin: 14px auto 0;
+    border-radius: 2px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    max-width: 52ch;
+    margin: 0 auto 56px;
+    font-size: 1.05rem;
+}
+
+/* =====================================================
+   ABOUT SECTION
+   ===================================================== */
+.about-wrapper {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.about-image {
+    flex: 1;
+    min-width: 240px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Round avatar made only with CSS */
+.avatar {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4f9dff, #6366f1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+    border: 4px solid rgba(79, 157, 255, 0.15);
+    box-shadow: 0 18px 45px rgba(79, 157, 255, 0.28);
+}
+
+.about-text {
+    flex: 1.4;
+    min-width: 280px;
+}
+
+.about-text p {
+    margin-bottom: 16px;
+    color: #b6c2cf;
+    max-width: 62ch;
+}
+
+.about-list {
+    margin: 20px 0;
+}
+
+.about-list li {
+    margin-bottom: 8px;
+    color: var(--text-muted);
+}
+
+.about-list strong {
+    color: var(--text-main);
+}
+
+/* =====================================================
+   SKILLS SECTION
+   ===================================================== */
+.skills-wrapper {
+    max-width: 700px;
+    margin: 0 auto 60px;
+}
+
+.skill {
+    margin-bottom: 24px;
+}
+
+.skill-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.skill-bar {
+    width: 100%;
+    height: 8px;
+    background-color: #11161d;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+/* The fill starts at width 0; JavaScript sets the real width */
+.skill-fill {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #4f9dff, #6366f1);
+    border-radius: 6px;
+    transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tool cards */
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+}
+
+.tool-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px 22px;
+    text-align: center;
+    transition: transform var(--transition), border-color var(--transition),
+                box-shadow var(--transition);
+}
+
+.tool-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.tool-icon {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+.tool-card h3 {
+    margin-bottom: 8px;
+}
+
+.tool-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* =====================================================
+   PROJECTS SECTION
+   ===================================================== */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 28px;
+}
+
+.project-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform var(--transition), border-color var(--transition),
+                box-shadow var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+}
+
+/* Colored banner at the top of each project card */
+.project-thumb {
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.thumb-1 { background: linear-gradient(135deg, #4f9dff, #1e3a8a); }
+.thumb-2 { background: linear-gradient(135deg, #9b59ff, #5b21b6); }
+.thumb-3 { background: linear-gradient(135deg, #ff7e5f, #c0392b); }
+.thumb-4 { background: linear-gradient(135deg, #2ecc71, #146c43); }
+
+.project-body {
+    padding: 20px;
+}
+
+.project-body h3 {
+    margin-bottom: 10px;
+}
+
+.project-body p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+}
+
+.project-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.project-tags span {
+    background-color: rgba(79, 157, 255, 0.08);
+    color: var(--accent);
+    border: 1px solid rgba(79, 157, 255, 0.25);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.project-links {
+    display: flex;
+    gap: 16px;
+}
+
+.project-link {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.project-link:hover {
+    color: var(--text-main);
+}
+
+/* =====================================================
+   CONTACT SECTION
+   ===================================================== */
+.contact-wrapper {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.contact-info {
+    flex: 1;
+    min-width: 240px;
+}
+
+.info-item {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    transition: border-color var(--transition), transform var(--transition);
+}
+
+.info-item:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+}
+
+.info-item strong {
+    display: block;
+    color: var(--accent);
+    margin-bottom: 4px;
+}
+
+.info-item span {
+    color: var(--text-muted);
+}
+
+.contact-form {
+    flex: 1.4;
+    min-width: 280px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+/* Red text shown when validation fails */
+.error-message {
+    color: #ff6b6b;
+    font-size: 0.85rem;
+    display: block;
+    margin-top: 4px;
+    min-height: 1rem;
+}
+
+.form-success {
+    color: #2ecc71;
+    margin-top: 14px;
+    font-weight: 600;
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+.footer {
+    background-color: var(--bg-dark);
+    border-top: 1px solid var(--border);
+    padding: 24px 0;
+}
+
+.footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.footer p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Round button in the corner that scrolls back up */
+.back-to-top {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--accent);
+    color: #06121f;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.back-to-top:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-3px);
+}
+
+/* =====================================================
+   REVEAL ANIMATION (used by JavaScript)
+   ===================================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* АДАПТИВНАЯ ВЁРСТКА (медиазапросы) */
+@media (max-width: 768px) {
+    /* Показать кнопку-гамбургер */
+    .nav-toggle {
+        display: flex;
+    }
+
+    /* Скрыть меню и превратить его в выпадающее */
+    .nav-menu {
+        position: fixed;
+        top: 64px;
+        right: 0;
+        width: 220px;
+        flex-direction: column;
+        gap: 0;
+        background-color: var(--bg-card);
+        border-left: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        transform: translateX(100%);
+        transition: transform var(--transition);
+    }
+
+    /* Класс, который добавляет JavaScript для открытия меню */
+    .nav-menu.open {
+        transform: translateX(0);
+    }
+
+    .nav-menu li {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .about-wrapper {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-list {
+        text-align: left;
+        display: inline-block;
+    }
+}
+
+@media (max-width: 480px) {
+    .section {
+        padding: 60px 0;
+    }
+}
+
+/* =====================================================
+   REDUCED MOTION (accessibility)
+   Some users turn on "Reduce motion" in their operating
+   system. This block respects that setting: the looping
+   and sliding animations are switched off, while colors
+   and the layout stay exactly the same.
+   ===================================================== */
+@media (prefers-reduced-motion: reduce) {
+    /* Jump to sections instead of smooth-scrolling */
+    html {
+        scroll-behavior: auto;
+    }
+
+    /* Stop the looping animations: blinking cursor, bouncing arrow */
+    .cursor,
+    .scroll-down {
+        animation: none;
+    }
+
+    /* Show the blocks right away, without sliding up */
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    /* Skill bars reach their final width instantly */
+    .skill-fill {
+        transition: none;
+    }
+
+    /* Keep the color change on hover, but remove the movement */
+    .btn-primary:hover,
+    .btn-outline:hover,
+    .tool-card:hover,
+    .project-card:hover,
+    .back-to-top:hover {
+        transform: none;
+    }
+}

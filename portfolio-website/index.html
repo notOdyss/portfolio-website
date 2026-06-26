@@ -1,0 +1,319 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal developer portfolio of Odissey Larshin - front-end developer">
+    <meta name="author" content="Odissey Larshin">
+    <title>Odissey Larshin | Developer Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!--НАВИГАЦИЯ-->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">Odissey<span>.</span></a>
+
+            <!--ГАМБУРГЕР КНОПКИ-->
+            <button class="nav-toggle" id="nav-toggle" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!--ГЛАВНАЯ НАВИГАЦИЯ-->
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About Me</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!--HERO ВЫБОР-->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <p class="hero-greeting">Hello, my name is</p>
+            <h1 class="hero-name">Odissey Larshin</h1>
+            <!--АНИМАЦИЯ ЧЕРЕЗ JS-->
+            <h2 class="hero-role">I am a <span id="typed-text"></span><span class="cursor">|</span></h2>
+            <p class="hero-text">
+                A second-year IT student building clean and responsive
+                websites with HTML, CSS and JavaScript.
+            </p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-outline">Contact Me</a>
+            </div>
+        </div>
+        <!--СТРЕЛКА ВНИЗ-->
+        <a href="#about" class="scroll-down">&#8595;</a>
+    </section>
+
+    <!--ОБО МНЕ-->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-wrapper">
+                <div class="about-image">
+                    <!--АВАТАР НА CSS-->
+                    <div class="avatar">OL</div>
+                </div>
+                <div class="about-text">
+                    <p>
+                        My name is Odissey Larshin and I am a Computer Science
+                        student at the International Information Technology
+                        University. I became interested in web development after
+                        building my first HTML page in my first year, and since
+                        then I have been improving my skills every day.
+                    </p>
+                    <p>
+                        I enjoy turning ideas into working websites. I like to
+                        write clean, readable code and pay attention to small
+                        details such as spacing, colors and animations. During my
+                        internship I focused on front-end development using only
+                        HTML5, CSS3 and pure JavaScript.
+                    </p>
+                    <ul class="about-list">
+                        <li><strong>Name:</strong> Odissey Larshin</li>
+                        <li><strong>Major:</strong> Computer Science</li>
+                        <li><strong>City:</strong> Almaty, Kazakhstan</li>
+                        <li><strong>Email:</strong> odysseykzt@gmail.com</li>
+                        <li><strong>Freelance:</strong> Available</li>
+                    </ul>
+                    <a href="assets/resume.txt" class="btn btn-primary" download>Download CV</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--НАВЫКИ-->
+    <section class="section section-dark" id="skills">
+        <div class="container">
+            <h2 class="section-title">My Skills</h2>
+            <p class="section-subtitle">
+                Technologies I worked with during the internship
+            </p>
+
+            <!--ПОЛОСЫ НАВЫКОВ-->
+            <div class="skills-wrapper">
+                <div class="skill">
+                    <div class="skill-head">
+                        <span>HTML5</span><span>90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-level="90%"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-head">
+                        <span>CSS3</span><span>85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-level="85%"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-head">
+                        <span>JavaScript</span><span>75%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-level="75%"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-head">
+                        <span>Git &amp; GitHub</span><span>70%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-level="70%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!--КАРТОЧКИ ИНСТРУМЕНТОВ-->
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon">&lt;/&gt;</div>
+                    <h3>HTML5</h3>
+                    <p>Semantic structure and accessible markup.</p>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">#</div>
+                    <h3>CSS3</h3>
+                    <p>Flexbox, Grid, variables and animations.</p>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">JS</div>
+                    <h3>JavaScript</h3>
+                    <p>DOM events, interactivity and effects.</p>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">&#9095;</div>
+                    <h3>Git</h3>
+                    <p>Version control and GitHub workflow.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--ПРОЕКТЫ-->
+    <section class="section" id="projects">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <p class="section-subtitle">
+                A few things I have built while learning
+            </p>
+
+            <div class="projects-grid">
+                <!--ПРОЕКТ 1-->
+                <article class="project-card">
+                    <div class="project-thumb thumb-1">Weather App</div>
+                    <div class="project-body">
+                        <h3>Weather Card</h3>
+                        <p>
+                            A simple weather card layout built with CSS Grid and
+                            styled with a glass effect.
+                        </p>
+                        <div class="project-tags">
+                            <span>HTML</span><span>CSS</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">Live</a>
+                            <a href="#" class="project-link">Code</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!--ПРОЕКТ 2-->
+                <article class="project-card">
+                    <div class="project-thumb thumb-2">To-Do List</div>
+                    <div class="project-body">
+                        <h3>To-Do List</h3>
+                        <p>
+                            A small task manager that adds and removes tasks using
+                            pure JavaScript and the DOM.
+                        </p>
+                        <div class="project-tags">
+                            <span>HTML</span><span>CSS</span><span>JS</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">Live</a>
+                            <a href="#" class="project-link">Code</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!--ПРОЕКТ 3-->
+                <article class="project-card">
+                    <div class="project-thumb thumb-3">Landing Page</div>
+                    <div class="project-body">
+                        <h3>Coffee Landing</h3>
+                        <p>
+                            A responsive landing page for a coffee shop with a
+                            hero banner and a menu section.
+                        </p>
+                        <div class="project-tags">
+                            <span>HTML</span><span>CSS</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">Live</a>
+                            <a href="#" class="project-link">Code</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!--ПРОЕКТ 4-->
+                <article class="project-card">
+                    <div class="project-thumb thumb-4">This Portfolio</div>
+                    <div class="project-body">
+                        <h3>Portfolio Website</h3>
+                        <p>
+                            The website you are looking at now, made during my
+                            internship with HTML, CSS and JavaScript.
+                        </p>
+                        <div class="project-tags">
+                            <span>HTML</span><span>CSS</span><span>JS</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">Live</a>
+                            <a href="#" class="project-link">Code</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!--КОНТАКТЫ-->
+    <section class="section section-dark" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Me</h2>
+            <p class="section-subtitle">
+                Have a question or want to work together?
+            </p>
+
+            <div class="contact-wrapper">
+                <!--КОНТАКТНАЯ ИНФОРМАЦИЯ-->
+                <div class="contact-info">
+                    <div class="info-item">
+                        <strong>Email</strong>
+                        <span>odysseykzt@gmail.com</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Location</strong>
+                        <span>Almaty, Kazakhstan</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>GitHub</strong>
+                        <span>github.com/notodyss</span>
+                    </div>
+                </div>
+
+                <!--ФОРМА ОБРАТНОЙ СВЯЗИ (ПРОВЕРКА ЧЕРЕЗ JS)-->
+                <form class="contact-form" id="contact-form" novalidate>
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Your Name">
+                        <small class="error-message" id="name-error"></small>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Your Email">
+                        <small class="error-message" id="email-error"></small>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" rows="5" placeholder="Your Message"></textarea>
+                        <small class="error-message" id="message-error"></small>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                    <!--СООБЩЕНИЕ ОБ УСПЕШНОЙ ОТПРАВКЕ-->
+                    <p class="form-success" id="form-success"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!--ПОДВАЛ-->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="year"></span> Odissey Larshin. Built with HTML, CSS &amp; JavaScript.</p>
+            <button id="back-to-top" class="back-to-top" aria-label="Back to top">&#8593;</button>
+        </div>
+    </footer>
+
+    <!--ПОДКЛЮЧЕНИЕ ФАЙЛА JAVASCRIPT-->
+    <script src="script.js"></script>
+</body>
+</html>

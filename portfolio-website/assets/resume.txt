@@ -1,0 +1,35 @@
+﻿Odissey Larshin
+Front-End Developer (Intern)
+Almaty, Kazakhstan
+Email: odysseykzt@gmail.com
+GitHub: github.com/notodyss
+
+-------------------------------------------------
+EDUCATION
+-------------------------------------------------
+International Information Technology University (IITU)
+Major: Computer Science (2nd year)
+
+-------------------------------------------------
+SKILLS
+-------------------------------------------------
+- HTML5  (semantic markup, forms)
+- CSS3   (Flexbox, Grid, animations, responsive design)
+- JavaScript (DOM, events, validation)
+- Git and GitHub
+
+-------------------------------------------------
+INTERNSHIP
+-------------------------------------------------
+Front-End Developer Intern
+June 2026
+Built a personal developer portfolio website using only
+HTML5, CSS3 and pure JavaScript.
+
+-------------------------------------------------
+PROJECTS
+-------------------------------------------------
+- Personal Portfolio Website
+- To-Do List (JavaScript)
+- Coffee Shop Landing Page
+- Weather Card layout
